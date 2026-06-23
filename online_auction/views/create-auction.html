@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Auction | AuctionHub</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/images/logo.jpg" type="image/jpeg" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="/images/logo.jpg" alt="Logo" width="40" height="40" class="me-2 rounded-circle" />
+        AuctionHub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="create-auction.html">Create Auction</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Auction Form Section -->
+  <section class="container my-5">
+    <h2 class="mb-4">List a New Auction Item</h2>
+
+    <form action="/create-auction" method="POST" enctype="multipart/form-data">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="title" class="form-label">Item Title</label>
+          <input type="text" name="title" id="title" class="form-control" required />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="category" class="form-label">Category</label>
+          <select name="category" id="category" class="form-select" required>
+            <option value="" disabled selected>Select category</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Art">Art</option>
+            <option value="Collectibles">Collectibles</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Books">Books</option>
+          </select>
+        </div>
+
+        <div class="col-12 mb-3">
+          <label for="description" class="form-label">Item Description</label>
+          <textarea name="description" id="description" rows="4" class="form-control" required></textarea>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="startingBid" class="form-label">Starting Bid (₹)</label>
+          <input type="number" name="startingBid" id="startingBid" class="form-control" required min="1" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="bidIncrement" class="form-label">Minimum Bid Increment (₹)</label>
+          <input type="number" name="bidIncrement" id="bidIncrement" class="form-control" required min="1" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="startTime" class="form-label">Auction Start Time</label>
+          <input type="datetime-local" name="startTime" id="startTime" class="form-control" required />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="endTime" class="form-label">Auction End Time</label>
+          <input type="datetime-local" name="endTime" id="endTime" class="form-control" required />
+        </div>
+
+        <div class="col-12 mb-4">
+          <label for="image" class="form-label">Upload Image (.jpg/.png)</label>
+          <input type="file" name="image" id="image" class="form-control" accept="image/jpeg,image/png" required />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Create Auction</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <small>&copy; 2025 AuctionHub. All rights reserved.</small>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

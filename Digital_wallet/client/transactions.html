@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transaction History - Digital Wallet</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      background: url('assets/bg1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(53, 116, 168, 0.6);
+      z-index: -1;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .glass-container {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 30px;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    }
+
+    .list-group-item {
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .list-group-item:hover {
+      transform: scale(1.02);
+    }
+
+    .search-box input {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #ccc;
+    }
+
+    footer {
+      background-color: #f8f9fa;
+      padding: 12px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-3 w-100">
+    <a class="navbar-brand d-flex align-items-center" href="dashboard.html">
+      <img src="assets/logo.png" alt="App Logo" class="logo" />
+      <strong>Digital Wallet</strong>
+    </a>
+    <div class="ms-auto">
+      <a href="dashboard.html" class="btn btn-outline-primary btn-sm">Home</a>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="container">
+    <div class="glass-container">
+      <h3 class="text-center text-white mb-4">Transaction History</h3>
+      <div class="mb-3 search-box">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search by partner or amount..." />
+      </div>
+      <div id="transactionsList" class="list-group"></div>
+      <div id="emptyMessage" class="text-center text-light mt-4" style="display: none;">
+        No transactions found.
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-100">
+    &copy; 2025 Digital Wallet App. All rights reserved.
+  </footer>
+
+  <!-- JS -->
+  <script>
+    let allTransactions = [];
+
+    async function loadTransactions() {
+      const token = localStorage.getItem('token');
+      const res = await fetch('/api/wallet/transactions', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      const data = await res.json();
+      if (res.ok && data.transactions.length > 0) {
+        allTransactions = data.transactions;
+        renderTransactions(allTransactions);
+      } else {
+        document.getElementById('emptyMessage').style.display = 'block';
+      }
+    }
+
+    function renderTransactions(transactions) {
+      const container = document.getElementById('transactionsList');
+      container.innerHTML = '';
+
+      if (transactions.length === 0) {
+        document.getElementById('emptyMessage').style.display = 'block';
+        return;
+      } else {
+        document.getElementById('emptyMessage').style.display = 'none';
+      }
+
+      transactions.forEach(tx => {
+        const item = document.createElement('div');
+        item.className = `list-group-item list-group-item-action d-flex justify-content-between align-items-center ${
+          tx.type === 'credit' ? 'list-group-item-success' : 'list-group-item-danger'
+        }`;
+
+        item.innerHTML = `
+          <div>
+            <strong>${tx.type === 'credit' ? 'Received from' : 'Sent to'}:</strong> ${tx.partner}
+            <br />
+            <small class="text-muted">${new Date(tx.date).toLocaleString()}</small>
+          </div>
+          <span><strong>₹${tx.amount.toFixed(2)}</strong></span>
+        `;
+
+        container.appendChild(item);
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const query = this.value.toLowerCase();
+      const filtered = allTransactions.filter(tx =>
+        tx.partner.toLowerCase().includes(query) || tx.amount.toString().includes(query)
+      );
+      renderTransactions(filtered);
+    });
+
+    loadTransactions();
+  </script>
+</body>
+</html>

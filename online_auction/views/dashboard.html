@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | AuctionHub</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/images/logo.jpg" type="image/jpeg" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="/images/logo.jpg" alt="Logo" width="40" height="40" class="me-2 rounded-circle" />
+        AuctionHub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/users/logout">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Section -->
+  <section class="container my-5">
+    <h2 class="mb-4">Welcome, <span id="username">User</span>!</h2>
+
+    <!-- Seller's Listings -->
+    <div class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Your Listings</h4>
+        <a href="create-auction.html" class="btn btn-success btn-sm">+ Create Auction</a>
+      </div>
+      <div class="row g-4">
+        <!-- Example item -->
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="/images/sample-item.jpg" class="card-img-top" alt="Item Image">
+            <div class="card-body">
+              <h5 class="card-title">Vintage Painting</h5>
+              <p class="card-text">Current Bid: ₹7,800</p>
+              <p class="small text-muted">Ends in: <span class="countdown" data-end-time="2025-07-03T18:30:00"></span></p>
+              <a href="item-details.html?id=12" class="btn btn-outline-primary w-100">View Auction</a>
+            </div>
+          </div>
+        </div>
+        <!-- More listings dynamically loaded -->
+      </div>
+    </div>
+
+    <!-- Bidder's Activity -->
+    <div>
+      <h4 class="mb-3">Your Bids</h4>
+      <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>Item</th>
+            <th>Your Bid</th>
+            <th>Highest Bid</th>
+            <th>Status</th>
+            <th>Ends In</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="item-details.html?id=9">Antique Clock</a></td>
+            <td>₹6,000</td>
+            <td>₹6,500</td>
+            <td><span class="badge bg-warning text-dark">Outbid</span></td>
+            <td><span class="countdown" data-end-time="2025-07-03T17:45:00"></span></td>
+          </tr>
+          <!-- More rows dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <small>&copy; 2025 AuctionHub. All rights reserved.</small>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Countdown Timer -->
+  <script src="/js/countdown.js"></script>
+</body>
+</html>

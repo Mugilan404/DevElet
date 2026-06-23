@@ -1,0 +1,107 @@
+/* General body styling */
+body {
+  background: url('/images/bg.jpg') no-repeat center center;
+  background-size: cover;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.text-muted {
+  color: #2b82cd !important;
+}
+/* Navbar brand image */
+.navbar-brand img {
+  border-radius: 50%;
+}
+section{
+  color: #dc3545;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #c43fb9;
+}
+/* Hero section with JPG background */
+.hero-section {
+  background: url('/images/bg.jpg') no-repeat center center;
+  background-size: cover;
+  color: white;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Auction item card */
+.card-auction {
+  transition: transform 0.2s ease;
+}
+.card-auction:hover {
+  transform: scale(1.03);
+}
+
+/* Countdown text */
+.countdown {
+  font-weight: bold;
+  color: #dc3545; /* Bootstrap red */
+}
+
+/* Footer */
+footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  background-color: #212529;
+}
+
+/* Tables */
+.table th, .table td {
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+.btn-outline-primary {
+  transition: all 0.2s ease-in-out;
+}
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: #fff;
+  border-color: #0d6efd;
+}
+
+/* Form inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="datetime-local"],
+textarea,
+select {
+  border-radius: 5px;
+  font-size: 0.95rem;
+}
+
+/* Admin badges */
+.badge {
+  font-size: 0.85rem;
+  padding: 0.4em 0.6em;
+}
+
+/* Shadow on cards */
+.card {
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Responsive spacing for forms */
+@media (max-width: 768px) {
+  .form-label {
+    font-size: 0.9rem;
+  }
+  .btn {
+    font-size: 0.95rem;
+  }
+}

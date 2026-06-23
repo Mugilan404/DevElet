@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register | SupportDesk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: url('assets/bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .login-wrapper {
+      min-height: 90vh;
+      backdrop-filter: blur(4px);
+    }
+    .login-wrapper .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: none;
+      border-radius: 10px;
+    }
+    footer {
+      background-color: #000;
+      color: #aaa;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+      <a href="index.html" class="navbar-brand d-flex align-items-center text-primary fs-4 fw-bold text-decoration-none">
+        <img src="assets/logo.jpg" alt="Logo" height="40" class="me-2" />
+        SupportDesk
+      </a>
+      <div class="ms-auto">
+        <a href="login.html" class="btn btn-outline-secondary me-2">Login</a>
+        <a href="raise-ticket.html" class="btn btn-success">Raise Ticket</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Register Form -->
+  <div class="login-wrapper d-flex align-items-center justify-content-center">
+    <div class="card p-4 shadow" style="min-width: 400px;">
+      <div class="text-center mb-3">
+        <img src="assets/logo.jpg" alt="Logo" width="60" class="mb-2" />
+        <h4>Create Your Account</h4>
+      </div>
+
+      <form id="registerForm">
+        <div class="mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="contact" class="form-label">Contact Number</label>
+          <input type="tel" id="contact" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="role" class="form-label">Register As</label>
+          <select id="role" class="form-select" required>
+            <option value="user" selected>User</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Register</button>
+      </form>
+
+      <div class="text-center mt-3">
+        Already have an account? <a href="login.html" class="text-decoration-none">Login here</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 SupportDesk Inc. All rights reserved.
+  </footer>
+
+  <!-- Registration Script -->
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const role = document.getElementById('role').value;
+
+      try {
+        const response = await fetch('http://localhost:3000/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, contact, password, role })
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          alert('✅ Registration successful. Please login.');
+          window.location.href = 'login.html';
+        } else {
+          console.error("Registration Error:", result);
+          alert(result.message || 'Registration failed.');
+        }
+      } catch (err) {
+        console.error("Fetch Error:", err);
+        alert("Network or server error. Please try again.");
+      }
+    });
+  </script>
+
+</body>
+</html>

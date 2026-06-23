@@ -1,0 +1,59 @@
+digital-wallet/
+├── client/                          # 🔵 Frontend - HTML/CSS/JS
+│   ├── index.html                   # Login Page
+│   ├── register.html                # Registration Page
+│   ├── set-pin.html                 # Set 4-digit PIN after login
+│   ├── verify-pin.html              # Verify PIN before wallet access
+│   ├── dashboard.html               # Wallet dashboard
+│   ├── add-funds.html               # Add money
+│   ├── transfer.html                # Send money
+│   ├── transactions.html            # View all transactions
+│   │
+│   ├── assets/                      # Images, logos, icons
+│   │   └── logo.png
+│   │
+│   ├── css/
+│   │   └── style.css                # Custom frontend styles
+│   │
+│   ├── js/
+│   │   ├── auth.js                  # Login/Register logic
+│   │   ├── pin.js                   # Set/verify PIN logic
+│   │   ├── wallet.js                # Balance, add funds, transfer
+│   │   ├── transactions.js          # Show transaction history
+│   │   └── script.js                # Common JS (logout, alerts, etc.)
+│   │
+│   ├── manifest.json                # (Optional) PWA manifest
+│   ├── service-worker.js            # (Optional) Offline caching for PWA
+│   └── favicon.ico                  # (Optional) App icon
+│
+├── server/                          # 🟠 Backend - Node.js + Express
+│   ├── server.js                    # Entry point
+│   ├── db.js                        # MySQL/SQLite/PostgreSQL connection
+│
+│   ├── routes/                      # API routes
+│   │   ├── authRoutes.js            # Login/Register
+│   │   ├── userRoutes.js            # PIN set/verify
+│   │   ├── walletRoutes.js          # Balance, add funds, transfer
+│   │   └── transactionRoutes.js     # Transaction history
+│
+│   ├── controllers/                 # Logic handlers
+│   │   ├── authController.js
+│   │   ├── userController.js
+│   │   ├── walletController.js
+│   │   └── transactionController.js
+│
+│   ├── models/                      # DB queries/models
+│   │   ├── userModel.js
+│   │   ├── walletModel.js
+│   │   └── transactionModel.js
+│
+│   ├── middleware/
+│   │   └── authMiddleware.js        # JWT verification, PIN checks
+│
+│   └── utils/
+│       └── validator.js             # Input validation helpers
+│
+├── .env                             # Environment variables (DB, JWT secret)
+├── .gitignore                       # Ignore node_modules, .env, etc.
+├── package.json                     # Project dependencies
+└── README.md                        # Project documentation

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Track Ticket | SupportDesk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: url('assets/bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      backdrop-filter: blur(4px);
+      padding-top: 100px;
+    }
+
+    .track-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 15px;
+      padding: 2rem;
+      color: #333;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .track-box h2 {
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background-color: #000;
+      color: #aaa;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+      <a href="index.html" class="navbar-brand d-flex align-items-center text-primary fs-4 fw-bold text-decoration-none">
+        <img src="assets/logo.jpg" alt="Logo" height="40" class="me-2" />
+        SupportDesk
+      </a>
+      <div class="ms-auto">
+        <a href="login.html" class="btn btn-outline-secondary me-2">Login</a>
+        <a href="raise-ticket.html" class="btn btn-success">Raise Ticket</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Ticket Form -->
+  <div class="overlay d-flex justify-content-center align-items-start py-4">
+    <div class="track-box">
+      <h2 class="text-center">Track Your Ticket</h2>
+      <form id="trackForm">
+        <div class="mb-3">
+          <label for="ticketId" class="form-label">Ticket ID</label>
+          <input type="text" class="form-control" id="ticketId" placeholder="Enter your ticket ID" required />
+        </div>
+        <button type="submit" class="btn btn-warning w-100">Check Status</button>
+      </form>
+      <div id="result" class="mt-4 text-center text-success fw-bold"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 SupportDesk Inc. All rights reserved.
+  </footer>
+
+  <!-- JS -->
+  <script>
+    document.getElementById("trackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ticketId = document.getElementById("ticketId").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      resultDiv.textContent = "Checking ticket status...";
+
+      try {
+        const res = await fetch(`http://localhost:3000/api/tickets/${ticketId}`);
+        const data = await res.json();
+
+        if (res.ok) {
+          resultDiv.textContent = `Status: ${data.status} | Issue: ${data.issue}`;
+        } else {
+          resultDiv.textContent = data.message || "Ticket not found.";
+        }
+      } catch (err) {
+        resultDiv.textContent = "Error connecting to the server.";
+      }
+    });
+  </script>
+
+</body>
+</html>

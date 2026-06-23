@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Item Details | AuctionHub</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/images/logo.jpg" type="image/jpeg" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="/images/logo.jpg" alt="Logo" width="40" height="40" class="me-2 rounded-circle" />
+        AuctionHub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/users/logout">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Item Details Section -->
+  <section class="container my-5">
+    <div class="row">
+      <!-- Image -->
+      <div class="col-md-6 mb-4">
+        <img src="/images/sample-item.jpg" class="img-fluid rounded shadow-sm" alt="Auction Item">
+      </div>
+
+      <!-- Details -->
+      <div class="col-md-6">
+        <h2>Antique Clock</h2>
+        <p class="text-muted">Posted by: <strong>Jan</strong></p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Rare item from 1800s in good condition.</p>
+
+        <div class="bg-light p-3 rounded mb-3">
+          <h5>Current Highest Bid: ₹6,500</h5>
+          <p class="mb-1">Ends In: <span class="countdown text-danger fw-bold" data-end-time="2025-07-03T19:00:00"></span></p>
+          <p class="small text-muted mb-0">Minimum increment: ₹100</p>
+        </div>
+
+        <!-- Bid Form -->
+        <form action="/users/bid" method="POST">
+          <input type="hidden" name="itemId" value="12" />
+          <div class="mb-3">
+            <label for="bidAmount" class="form-label">Your Bid Amount (₹)</label>
+            <input type="number" id="bidAmount" name="bidAmount" class="form-control" required min="6600" />
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Place Bid</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bid History Table -->
+    <div class="mt-5">
+      <h4>Bid History</h4>
+      <table class="table table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>Bidder</th>
+            <th>Amount</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>@JK</td>
+            <td>₹6,500</td>
+            <td>3 July 2025, 2:45 PM</td>
+          </tr>
+          <tr>
+            <td>@Janani</td>
+            <td>₹6,000</td>
+            <td>3 July 2025, 2:15 PM</td>
+          </tr>
+          <!-- More rows dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <small>&copy; 2025 AuctionHub. All rights reserved.</small>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Countdown Timer Script -->
+  <script src="/js/countdown.js"></script>
+</body>
+</html>
